@@ -26,12 +26,12 @@ export default function Footer() {
         <span className="flex items-center gap-1">
           <span>Redesign by</span>
           <a
-            href="https://www.instagram.com/rudy.bam7/"
+            href="https://www.instagram.com/smpnuassalafieunggulan/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-primary-400 hover:text-primary-300 transition-colors duration-200"
           >
-            @B.Dirgantara17
+            @Staff SMP
           </a>
         </span>
       </div>
