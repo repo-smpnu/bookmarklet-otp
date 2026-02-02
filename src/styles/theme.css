@@ -1,0 +1,154 @@
+/**
+ * Theme CSS
+ * Custom dark/blue theme with Tailwind
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================
+   Base Layer - Global Defaults
+   =================================== */
+@layer base {
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Default body styling */
+  body {
+    @apply bg-surface-950 text-surface-200 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Focus visible ring for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500/50 ring-offset-2 ring-offset-surface-900;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+
+  /* Scrollbar styling for webkit browsers */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-900 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-500;
+  }
+
+  /* Firefox scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.surface.600') theme('colors.surface.900');
+  }
+}
+
+/* ===================================
+   Components Layer - Reusable Classes
+   =================================== */
+@layer components {
+  /* Glass effect card */
+  .glass-card {
+    @apply bg-surface-800/40 backdrop-blur-sm 
+           border border-surface-700/50 
+           rounded-2xl shadow-xl shadow-black/20;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply px-4 py-2.5
+           bg-gradient-to-r from-primary-600 to-primary-700
+           hover:from-primary-500 hover:to-primary-600
+           text-white font-semibold rounded-xl
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-primary-500/50;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply px-4 py-2.5
+           bg-surface-700 hover:bg-surface-600
+           text-surface-200 font-medium rounded-xl
+           transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-surface-500/50;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3
+           bg-surface-900/50 border-2 border-surface-700
+           rounded-xl text-surface-200 placeholder-surface-500
+           focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20
+           transition-all duration-200;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-xl sm:text-2xl font-bold text-primary-300 
+           flex items-center gap-2;
+  }
+
+  /* Section description */
+  .section-desc {
+    @apply text-surface-400 text-sm sm:text-base;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-surface-700/50 my-8;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 via-primary-300 to-purple-400 
+           bg-clip-text text-transparent;
+  }
+}
+
+/* ===================================
+   Utilities Layer - Custom Utilities
+   =================================== */
+@layer utilities {
+  /* Smooth transition for interactive elements */
+  .transition-smooth {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  /* Hover scale effect */
+  .hover-scale {
+    @apply transform hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  /* Text shadow for emphasis */
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Glow effect for focused/active states */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
